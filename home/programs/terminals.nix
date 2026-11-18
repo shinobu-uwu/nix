@@ -43,6 +43,7 @@
     extraConfig = ''
       set-option -g status-position top
       set -g renumber-windows on
+      bind-key c new-window -c ~
     '';
   };
   programs.ghostty = {

@@ -282,7 +282,6 @@
       indent-blankline.enable = true;
       nui.enable = true;
       ts-autotag.enable = true;
-      sleuth.enable = true;
       crates.enable = true;
       inc-rename.enable = true;
       noice = {
@@ -414,6 +413,18 @@
 
       fff = {
         enable = true;
+        # The upstream Rust library omits its required system libgit2 dependency.
+        package = pkgs.vimPlugins.fff-nvim.override {
+          rustPlatform =
+            pkgs.rustPlatform
+            // {
+              buildRustPackage = args:
+                pkgs.rustPlatform.buildRustPackage (args
+                  // {
+                    buildInputs = (args.buildInputs or []) ++ [pkgs.libgit2];
+                  });
+            };
+        };
         settings = {
           lazy_sync = true;
           layout = {
@@ -539,7 +550,6 @@
       conform-nvim = {
         enable = true;
         autoInstall.enable = true;
-        autoInstall.overrides.markdownfmt = null;
         settings = {
           notify_on_error = false;
 
@@ -570,7 +580,7 @@
             cpp = ["clang-format"];
             json = ["fixjson"];
             nix = ["alejandra"];
-            markdown = ["markdownfmt"];
+            markdown = ["prettier"];
             toml = ["tombi"];
             terraform = ["terraform_fmt"];
             python = [

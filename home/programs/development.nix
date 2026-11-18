@@ -1,5 +1,6 @@
 {
   lib,
+  config,
   pkgs,
   ...
 }: {
@@ -17,9 +18,10 @@
   home.packages = with pkgs; [
     bun
     cargo-generate
-    (lib.lowPrio clang)
+    (lib.hiPrio clang)
+    gcc
     codex
-    (lib.hiPrio gcc)
+    claude-code
     gdb
     gh
     gnumake
@@ -30,7 +32,7 @@
     lua
     nodejs
     ollama
-    opencode
+    pi-coding-agent
     python3
     rust-bin.stable.latest.default
     xh

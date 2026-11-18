@@ -181,7 +181,6 @@ in {
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     wireplumber = {
       enable = true;
     };
@@ -190,9 +189,12 @@ in {
   programs.niri.enable = true;
   services.dbus.enable = true;
   security.polkit.enable = true;
-  programs.noctalia-greeter = {
+  services.displayManager.noctalia-greeter = {
     enable = true;
-    package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    # Serialize protocol generation and compilation to avoid partial Wayland headers.
+    package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
+      enableParallelBuilding = false;
+    };
 
     greeter-args = "--session niri";
     settings = {

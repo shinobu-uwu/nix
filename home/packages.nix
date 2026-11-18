@@ -17,9 +17,11 @@
     inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
     impala
     krita
+    loupe
     mediainfo
     mission-center
     pavucontrol
+    pipewire.jack # Provides pw-jack without globally changing library lookup.
     proton-vpn
     seahorse
     stremio-linux-shell
@@ -31,7 +33,6 @@
 
     # Chat
     qt6.qtwayland
-    inputs.zapfast.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Command-line utilities
     bat

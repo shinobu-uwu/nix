@@ -13,11 +13,6 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    zapfast = {
-      url = "github:crmne/zapfast";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -45,7 +40,7 @@
     alacritty-theme,
     rust-overlay,
     ...
-  } @ inputs: {
+  } @ inputs: rec {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = {inherit inputs;};
@@ -62,6 +57,10 @@
           }
         )
       ];
+    };
+    checks.x86_64-linux = {
+      home = homeConfigurations.shinobu.activationPackage;
+      editor = homeConfigurations.shinobu.config.programs.nixvim.build.package;
     };
     homeConfigurations."shinobu" = home-manager.lib.homeManagerConfiguration {
       pkgs = import nixpkgs {

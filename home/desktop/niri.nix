@@ -40,12 +40,14 @@ in
         {
           argv = ["vesktop"];
         }
-        {
-          argv = ["zapfast"];
-        }
       ];
       gestures = {
-        hot-corners.enable = false;
+        hot-corners = {
+          top-left = false;
+          top-right = false;
+          bottom-left = false;
+          bottom-right = false;
+        };
       };
       animations = {
         workspace-switch.kind.spring = {
@@ -137,7 +139,6 @@ in
         }
         {
           matches = [
-            {app-id = "zapfast";}
             {app-id = "vesktop";}
           ];
           open-focused = false;
